@@ -1,0 +1,5 @@
+fastapi==0.143.2
+uvicorn==0.54.0
+pydantic-ai-slim[openai]==2.56.0
+python-dotenv>=1.0,<2
+# Ollama runs as a separate service in compose.yaml, not as a Python package.
