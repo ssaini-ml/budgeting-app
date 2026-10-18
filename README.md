@@ -44,14 +44,14 @@ Docker daemon, finish starting Docker Desktop before continuing.
 
 ### 2. Configure `.env`
 
-For a fresh clone, copy the included configuration template:
+Create `.env` in the project folder if it does not already exist:
 
 ```bash
-cp .env.example .env
+touch .env
 ```
 
-If you already have `.env`, keep it and update its settings instead of overwriting
-it. The template contains these local defaults and no credentials:
+Open `.env` in your editor and add these settings. If the file already exists,
+update the existing values without adding duplicate keys:
 
 ```dotenv
 API_PORT=8001
@@ -70,8 +70,8 @@ OLLAMA_DOCKER_BASE_URL=http://ollama:11434/v1
 
 Both URLs include `/v1`. Existing exported environment variables take precedence
 over `.env`; unset conflicting values if changes seem to have no effect.
-The `.env` file is excluded from Git and the Docker build context. Only the safe
-`.env.example` template is shared in the repository.
+The `.env` file is excluded from Git and the Docker build context. Each user
+creates it locally using the settings above.
 
 ### 3. Validate and start
 
