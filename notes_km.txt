@@ -1,0 +1,66 @@
+BUDGETING APP - FULL DESCRIPTION
+================================
+
+1. OVERVIEW
+-----------
+A web-based personal budgeting application. Users sign in with an email and
+password, create financial accounts (e.g. checking, savings, cash, credit
+card), and record transactions against those accounts. Every transaction
+immediately updates the balance of the account it belongs to, so account
+balances always reflect the recorded activity.
+
+2. GOALS
+--------
+- Let each user securely manage their own accounts and transactions.
+- Keep account balances automatically consistent with transactions.
+- Provide a simple, responsive web UI usable from desktop and mobile browsers.
+- different users with different overviews.
+
+3. TRANSACTIONS
+---------------
+Balance rules (the core feature):
+- income:   account balance += amount
+- expense:  account balance -= amount
+- transfer: source account -= amount, destination account += amount
+  (both changes happen in one database transaction)
+- Editing a transaction reverses its old effect and applies the new one
+  (including when the account, amount or type changes).
+- Deleting a transaction reverses its effect on the account balance.
+- All balance updates run inside a single DB transaction so a failure never
+  leaves balances and transactions out of sync.
+
+Operations:
+- Add a transaction (choose account, type, amount, date, category, note).
+- Edit a transaction.
+- Delete a transaction.
+- List transactions with filters (account, date range, category, type),
+  search by description, sorting and pagination.
+
+4. DASHBOARD AND REPORTS
+------------------------
+- Dashboard: total balance across accounts, each account's balance, recent
+  transactions, income vs expense for the current month.
+- Monthly summary: spending by category (chart), income vs expense trend.
+
+5. other
+------------------------
+Unauthenticated users are redirected to /login.
+
+6. DATA MODEL
+-------------
+users(id, email UNIQUE, password_hash, created_at)
+accounts(id, user_id -> users, name, type, currency, opening_balance,
+         current_balance, created_at, updated_at)
+transactions(id, user_id -> users, account_id -> accounts, type, amount,
+             date, category, description, transfer_account_id -> accounts,
+             created_at, updated_at)
+Indexes: accounts(user_id), transactions(user_id, date),
+         transactions(account_id), users(email).
+Foreign keys with ON DELETE CASCADE from accounts to transactions.
+
+7. TECHNOLOGY (fits the existing repo)
+---------------------------------------
+- Backend: Python.
+- Database: PostgreSQL.
+- Auth: .
+- Frontend: .
