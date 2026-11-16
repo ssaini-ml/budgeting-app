@@ -5,6 +5,8 @@ from pydantic_ai.exceptions import ModelAPIError
 
 from budget_agent import Budget, budget_agent
 
+from accounts import router as accounts_router
+
 app = FastAPI(
     title="Budgeting App — Lesson 1",
     description=f"""
@@ -36,6 +38,7 @@ See `README.md` for prerequisites, `.env` settings, and troubleshooting.
 """,
 )
 
+app.include_router(accounts_router)
 
 @app.post("/budget", summary="Explain your remaining budget")
 async def explain_budget(budget: Budget) -> dict[str, str]:
